@@ -2,6 +2,7 @@
   "name": "portfolio4",
   "version": "1.0.0",
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "dev": "node --env-file=.env build.js && open essays.html"
   }
 }

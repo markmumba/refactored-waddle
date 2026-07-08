@@ -1,22 +1,23 @@
-// build.js — fetches Contentful at deploy time, writes static essays.html
+// build.js — fetches Contentful at deploy time, writes static HTML
 // Env vars: CONTENTFUL_SPACE_ID, CONTENTFUL_ACCESS_TOKEN
 
 const https = require('https');
 const fs = require('fs');
+const path = require('path');
 
 const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
 const ACCESS_TOKEN = process.env.CONTENTFUL_ACCESS_TOKEN;
-const CONTENT_TYPE = 'articles'; // Contentful content type API ID
+const CONTENT_TYPE = 'articles';
 
 if (!SPACE_ID || !ACCESS_TOKEN) {
   console.error('Missing CONTENTFUL_SPACE_ID or CONTENTFUL_ACCESS_TOKEN');
   process.exit(1);
 }
 
-function get(path) {
+function get(p) {
   return new Promise((resolve, reject) => {
     https.get(
-      { hostname: 'cdn.contentful.com', path, headers: { Authorization: `Bearer ${ACCESS_TOKEN}` } },
+      { hostname: 'cdn.contentful.com', path: p, headers: { Authorization: `Bearer ${ACCESS_TOKEN}` } },
       (res) => {
         let data = '';
         res.on('data', (c) => (data += c));
@@ -35,33 +36,141 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
+// ── ASCII box around code blocks ──────────────────────────────────────────────
+function asciiBox(text) {
+  const lines = text.split('\n');
+  const width = Math.max(...lines.map((l) => l.length), 2);
+  const top = '┌' + '─'.repeat(width + 2) + '┐';
+  const bot = '└' + '─'.repeat(width + 2) + '┘';
+  const mid = lines.map((l) => '│ ' + l.padEnd(width) + ' │').join('\n');
+  return `${top}\n${mid}\n${bot}`;
+}
+
+// ── Rich text → HTML renderer ─────────────────────────────────────────────────
+function renderRichText(node) {
+  if (!node) return '';
+
+  if (node.nodeType === 'text') {
+    let text = esc(node.value);
+    if (!text) return '';
+    const marks = node.marks || [];
+    const isCode = marks.some((m) => m.type === 'code');
+    if (isCode) return `<code>${text}</code>`;
+    for (const mark of marks) {
+      if (mark.type === 'bold') text = `<b>${text}</b>`;
+      else if (mark.type === 'italic') text = `<i>${text}</i>`;
+      else if (mark.type === 'underline') text = `<u>${text}</u>`;
+    }
+    return text;
+  }
+
+  // skip embedded assets entirely
+  if (node.nodeType === 'embedded-asset-block') return '';
+
+  const children = (node.content || []).map(renderRichText).join('');
+
+  switch (node.nodeType) {
+    case 'document': return children;
+    case 'paragraph': {
+      const textNodes = (node.content || []).filter((n) => n.nodeType === 'text');
+      const allCode = textNodes.length > 0 && textNodes.every((n) => (n.marks || []).some((m) => m.type === 'code'));
+      if (allCode) {
+        const raw = textNodes.map((n) => n.value).join('');
+        return `<pre>${asciiBox(raw)}</pre>\n`;
+      }
+      return `<p>${children}</p>\n`;
+    }
+    case 'heading-1': return `<h1>${children}</h1>\n`;
+    case 'heading-2': return `<h2>${children}</h2>\n`;
+    case 'heading-3': return `<h3>${children}</h3>\n`;
+    case 'heading-4': return `<h4>${children}</h4>\n`;
+    case 'heading-5': return `<h5>${children}</h5>\n`;
+    case 'heading-6': return `<h6>${children}</h6>\n`;
+    case 'unordered-list': return `<ul>\n${children}</ul>\n`;
+    case 'ordered-list': return `<ol>\n${children}</ol>\n`;
+    case 'list-item': return `<li>${children}</li>\n`;
+    case 'blockquote': return `<blockquote>${children}</blockquote>\n`;
+    case 'hr': return `<hr>\n`;
+    case 'hyperlink': return `<a href="${esc(node.data.uri)}">${children}</a>`;
+    default: return children;
+  }
+}
+
+// ── Article page template ─────────────────────────────────────────────────────
+function articlePage(a) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(a.title)} — Markian Mumba</title>
+  <meta name="description" content="${esc(a.nugget)}">
+</head>
+<body>
+
+<p><a href="../essays.html">← Writing</a> · <a href="../index.html">Home</a></p>
+
+<h1>${esc(a.title)}</h1>
+<p>
+  ${esc(a.date)}${a.author ? ' · ' + esc(a.author) : ''}${a.category ? ' · ' + esc(a.category) : ''}<br>
+  ${a.tags ? '<small>' + esc(a.tags) + '</small>' : ''}
+</p>
+
+<hr>
+
+${a.body}
+
+<hr>
+
+<p><small><a href="../essays.html">← Writing</a></small></p>
+
+</body>
+</html>`;
+}
+
+// ── Main ──────────────────────────────────────────────────────────────────────
 async function build() {
+  console.log('Fetching articles from Contentful...');
   const data = await get(
-    `/spaces/${SPACE_ID}/entries?content_type=${CONTENT_TYPE}&order=-fields.publishDate&limit=200`
+    `/spaces/${SPACE_ID}/entries?content_type=${CONTENT_TYPE}&order=-fields.publishDate&limit=200&include=1`
   );
 
-  const articles = (data.items || []).map((item) => {
+  const dir = path.join(__dirname, 'essays');
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir);
+
+  const summaries = [];
+
+  for (const item of data.items || []) {
     const f = item.fields;
-    return {
-      title: f.title || 'Untitled',
-      slug: f.slug || item.sys.id,
+    const id = item.sys.id;
+    const title = f.title || 'Untitled';
+    console.log(`Processing: ${title}`);
+
+    const article = {
+      id,
+      title,
       author: f.author || '',
       category: f.category || '',
       tags: Array.isArray(f.tags) ? f.tags.join(', ') : (f.tags || ''),
       date: f.publishDate ? String(f.publishDate).split('T')[0] : item.sys.createdAt.split('T')[0],
-      nugget: f.nugget || '',  // excerpt/summary field
+      nugget: f.nugget || '',
+      body: f.article ? renderRichText(f.article) : '',
     };
-  });
 
-  const rows = articles.map((a) => `
-<dt><a href="https://markian.fit/essays/${esc(a.slug)}">${esc(a.title)}</a></dt>
+    fs.writeFileSync(path.join(dir, `${id}.html`), articlePage(article));
+    summaries.push(article);
+  }
+
+  // write essays.html index
+  const rows = summaries.map((a) => `
+<dt><a href="essays/${a.id}.html">${esc(a.title)}</a></dt>
 <dd>
   ${esc(a.date)}${a.author ? ' · ' + esc(a.author) : ''}${a.category ? ' · ' + esc(a.category) : ''}<br>
   ${a.nugget ? esc(a.nugget) : ''}
   ${a.tags ? '<br><small>' + esc(a.tags) + '</small>' : ''}
 </dd>`).join('\n');
 
-  const html = `<!DOCTYPE html>
+  const index = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -75,7 +184,7 @@ async function build() {
 
 <h1>Writing</h1>
 <p>Thoughts on engineering, distributed systems, and the craft of software.</p>
-<p>${articles.length} article${articles.length !== 1 ? 's' : ''}.</p>
+<p>${summaries.length} article${summaries.length !== 1 ? 's' : ''}.</p>
 
 <hr>
 
@@ -90,8 +199,8 @@ ${rows || '<dt>No articles yet.</dt>'}
 </body>
 </html>`;
 
-  fs.writeFileSync('essays.html', html);
-  console.log(`Built essays.html — ${articles.length} articles`);
+  fs.writeFileSync('essays.html', index);
+  console.log(`Done. Built essays.html + ${summaries.length} article pages in essays/`);
 }
 
 build().catch((err) => {

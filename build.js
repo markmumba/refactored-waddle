@@ -96,6 +96,19 @@ function renderRichText(node) {
   }
 }
 
+// ── Rewrite old markian.fit/essays/N URLs to local paths ─────────────────────
+// Old dynamic site used numeric IDs (essays/8, essays/9, …).
+// urlMap: { numericId: entryId }
+function rewriteLinks(html, urlMap) {
+  return html.replace(
+    /href="https?:\/\/markian\.fit\/essays\/(\d+)\/?"/g,
+    (match, n) => {
+      const entryId = urlMap[parseInt(n, 10)];
+      return entryId ? `href="/essays/${entryId}.html"` : match;
+    }
+  );
+}
+
 // ── Article page template ─────────────────────────────────────────────────────
 function articlePage(a) {
   return `<!DOCTYPE html>
@@ -140,12 +153,31 @@ async function build() {
 
   const summaries = [];
 
-  for (const item of data.items || []) {
+  // Pass 1 — collect articles + build urlMap from part numbers in titles.
+  // Old site used numeric IDs; pattern from data: oldId = partNum + 7.
+  const rawItems = data.items || [];
+  const urlMap = {};
+  for (const item of rawItems) {
+    const title = item.fields.title || '';
+    const m = title.match(/Part\s+(\d+)/i);
+    if (m) {
+      const partNum = parseInt(m[1], 10);
+      const oldNumericId = partNum + 7;
+      urlMap[oldNumericId] = item.sys.id;
+    }
+  }
+  if (Object.keys(urlMap).length) {
+    console.log('URL map built:', JSON.stringify(urlMap));
+  }
+
+  // Pass 2 — render and write each article.
+  for (const item of rawItems) {
     const f = item.fields;
     const id = item.sys.id;
     const title = f.title || 'Untitled';
     console.log(`Processing: ${title}`);
 
+    const rawBody = f.article ? renderRichText(f.article) : '';
     const article = {
       id,
       title,
@@ -154,7 +186,7 @@ async function build() {
       tags: Array.isArray(f.tags) ? f.tags.join(', ') : (f.tags || ''),
       date: f.publishDate ? String(f.publishDate).split('T')[0] : item.sys.createdAt.split('T')[0],
       nugget: f.nugget || '',
-      body: f.article ? renderRichText(f.article) : '',
+      body: rewriteLinks(rawBody, urlMap),
     };
 
     fs.writeFileSync(path.join(dir, `${id}.html`), articlePage(article));

@@ -1,5 +1,17 @@
 {
   "buildCommand": "node build.js",
   "outputDirectory": ".",
-  "framework": null
+  "framework": null,
+  "redirects": [
+    { "source": "/essays/8",  "destination": "/essays/4Hn9KVJshfGORLGyLp76b2.html", "permanent": true },
+    { "source": "/essays/9",  "destination": "/essays/20eHTLgybo8YhFwO2mSfJE.html",  "permanent": true },
+    { "source": "/essays/10", "destination": "/essays/54kCVOlwBS3vrSi11xNakT.html",  "permanent": true },
+    { "source": "/essays/11", "destination": "/essays/1prXdpIujPLopWwT4IvkWb.html",  "permanent": true },
+    { "source": "/essays/12", "destination": "/essays/6wvjf3UNdhnezYONJ1lr5W.html",  "permanent": true },
+    { "source": "/essays/13", "destination": "/essays/02650pVCQ8GPQWpK447fY.html",   "permanent": true },
+    { "source": "/essays/14", "destination": "/essays/18CiuFNytVHSrJiq2eh3Qm.html",  "permanent": true },
+    { "source": "/essays/15", "destination": "/essays/5QApk8U6QXTbWpN3qRh0V5.html",  "permanent": true },
+    { "source": "/essays/16", "destination": "/essays/Za6QpQLplkbhJSwSEhzGj.html",   "permanent": true },
+    { "source": "/essays/17", "destination": "/essays/4CQFlGzkQjoDEa7gnCeXKJ.html",  "permanent": true }
+  ]
 }

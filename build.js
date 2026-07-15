@@ -116,6 +116,7 @@ function articlePage(a) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
   <title>${esc(a.title)} — Markian Mumba</title>
   <meta name="description" content="${esc(a.nugget)}">
 </head>
@@ -207,6 +208,7 @@ async function build() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
   <title>Writing — Markian Mumba</title>
   <meta name="description" content="Thoughts on engineering, distributed systems, and the craft of software.">
 </head>

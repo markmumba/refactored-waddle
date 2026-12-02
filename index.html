@@ -9,6 +9,34 @@
 </head>
 <body>
 
+<pre class="side-art" aria-hidden="true">
+      ┌──────────┐
+      │  client  │
+      └────┬─────┘
+           │ https
+      ┌────▼─────┐
+      │ gateway  │
+      └┬────────┬┘
+  grpc │        │ grpc
+  ┌────▼───┐ ┌──▼─────┐
+  │  auth  │ │booking │
+  └────────┘ └──┬─────┘
+                │ publish
+           ┌────▼─────┐
+           │  queue   │
+           └────┬─────┘
+                │ consume
+           ┌────▼─────┐
+           │ notifier │
+           └────┬─────┘
+                │
+           ┌────▼─────┐
+           │ postgres │
+           └──────────┘
+
+   ~ how a booking travels ~
+</pre>
+
 <h1>Markian Mumba</h1>
 
 <p>
@@ -97,7 +125,7 @@
   Digital barbershop management for Kenyan shops. Commission tracking, M-Pesa STK push,
   automated receipts, loyalty rewards, live analytics, staff dashboards. 3-minute onboarding.<br>
   <i>Spring Boot · Next.js · M-Pesa · PostgreSQL</i><br>
-  <a href="https://folio.blazor-movies.online/">Demo</a> ·
+  <a href="https://foliocuts.markian.fit">Website</a> ·
   <a href="https://github.com/markmumba/foliocuts-backend">Source</a>
 </p>
 
@@ -107,7 +135,6 @@
   Real-time pickup tracking, automated payments and payouts via MTN MoMo.
   Containerised, deployed to VPS with CI/CD.<br>
   <i>Next.js · Spring Boot · MTN MoMo · Docker</i><br>
-  <a href="https://bolla.blazor-movies.online/">Demo</a> ·
   <a href="https://github.com/markmumba/bolloapp-backend/tree/new-architecture">Source</a>
 </p>
 
@@ -130,35 +157,12 @@
   <a href="https://github.com/markmumba/collectke">Source</a>
 </p>
 
-<h3>FolioCuts — Website</h3>
-<p>
-  Marketing site for FolioCuts, the barbershop management platform above.<br>
-  <i>Next.js</i><br>
-  <a href="https://foliocuts.markian.fit">Live</a>
-</p>
-
 <h3>The Codex of Machines</h3>
 <p>
   Interactive, ink-drawn tour of Leonardo da Vinci's notebooks — five inventions
   (flying machine, aerial screw, armoured car, giant crossbow, trebuchet) and the body
   studied as one more machine. Annotations, sound, and small interactions throughout.<br>
   <a href="https://codex.markian.fit">Live</a>
-</p>
-
-<h3>Exceptional Skills Training Centre</h3>
-<p>
-  Website for a professional training organisation offering Leadership, ICT, and HR programs.<br>
-  <i>Next.js · CMS</i><br>
-  <a href="https://exceptionalskills.co.ke/">Live</a> ·
-  <a href="https://github.com/markmumba/estc">Source</a>
-</p>
-
-<h3>Bag Street Kenya</h3>
-<p>
-  E-commerce platform for bags, shoes, and scarves with WhatsApp order integration.<br>
-  <i>Next.js · WhatsApp API</i><br>
-  <a href="https://bagstreetke.co.ke/">Live</a> ·
-  <a href="https://github.com/markmumba/bag_street_kenya">Source</a>
 </p>
 
 <hr>

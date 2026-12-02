@@ -38,13 +38,19 @@ function esc(str) {
 
 // ── ASCII box around code blocks ──────────────────────────────────────────────
 function asciiBox(text) {
-  const lines = text.split('\n');
+  // tabs → 4 spaces so padding lines up; trim blank lines at the edges
+  const lines = text.replace(/\t/g, '    ').replace(/^\s*\n|\n\s*$/g, '').split('\n');
   const width = Math.max(...lines.map((l) => l.length), 2);
   const top = '┌' + '─'.repeat(width + 2) + '┐';
   const bot = '└' + '─'.repeat(width + 2) + '┘';
-  const mid = lines.map((l) => '│ ' + l.padEnd(width) + ' │').join('\n');
+  const mid = lines.map((l) => '│ ' + esc(l.padEnd(width)) + ' │').join('\n');
   return `${top}\n${mid}\n${bot}`;
 }
+
+const isCode = (n) => n.nodeType === 'text' && (n.marks || []).some((m) => m.type === 'code');
+// A code-marked run that spans lines is a code block, even when Contentful
+// put it in the same paragraph as prose.
+const isBlockCode = (n) => isCode(n) && n.value.trim().includes('\n');
 
 // ── Rich text → HTML renderer ─────────────────────────────────────────────────
 function renderRichText(node) {
@@ -72,13 +78,25 @@ function renderRichText(node) {
   switch (node.nodeType) {
     case 'document': return children;
     case 'paragraph': {
-      const textNodes = (node.content || []).filter((n) => n.nodeType === 'text');
-      const allCode = textNodes.length > 0 && textNodes.every((n) => (n.marks || []).some((m) => m.type === 'code'));
-      if (allCode) {
-        const raw = textNodes.map((n) => n.value).join('');
-        return `<pre>${asciiBox(raw)}</pre>\n`;
+      const nodes = node.content || [];
+      const textNodes = nodes.filter((n) => n.nodeType === 'text' && n.value.trim());
+      if (textNodes.length && textNodes.every(isCode)) {
+        return `<pre>${asciiBox(textNodes.map((n) => n.value).join(''))}</pre>\n`;
       }
-      return `<p>${children}</p>\n`;
+      // split into prose runs and code blocks
+      let out = '';
+      let run = [];
+      const flush = () => {
+        const html = run.map(renderRichText).join('').trim().replace(/\n+/g, '<br>');
+        if (html.replace(/<br>/g, '').trim()) out += `<p>${html}</p>\n`;
+        run = [];
+      };
+      for (const n of nodes) {
+        if (isBlockCode(n)) { flush(); out += `<pre>${asciiBox(n.value)}</pre>\n`; }
+        else run.push(n);
+      }
+      flush();
+      return out;
     }
     case 'heading-1': return `<h1>${children}</h1>\n`;
     case 'heading-2': return `<h2>${children}</h2>\n`;

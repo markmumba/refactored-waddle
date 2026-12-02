@@ -1,6 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
 
 body {
-  font-family: 'Geist', sans-serif;
-  font-size:medium;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: medium;
+  margin-left: clamp(1rem, 8vw, 8rem);
+  margin-right: 1rem;
+  max-width: 70ch;
+}
+
+h1, h2, h3, h4, h5, h6, dt, b, strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
 }

@@ -232,6 +232,26 @@ async function build() {
 </head>
 <body>
 
+<pre class="side-art" aria-hidden="true">
+┌─────────────────────────┐
+│ ● ● ●   draft.md        │
+├─────────────────────────┤
+│ # what broke today      │
+│                         │
+│ tried the obvious fix.  │
+│ it moved the problem.   │
+│                         │
+│ if (it.works()) {       │
+│   writeItDown();        │
+│ }                       │
+│                         │
+│ > every fix is a trade  │
+│ _                       │
+└─────────────────────────┘
+
+   ~ notes from the bench ~
+</pre>
+
 <p><a href="index.html">← Back</a></p>
 
 <h1>Writing</h1>

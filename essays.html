@@ -8,8 +8,200 @@
   <meta name="description" content="Thoughts on engineering, distributed systems, and the craft of software.">
 </head>
 <body>
+<div class="wrapper">
 
-<pre class="side-art" aria-hidden="true">
+<aside class="sidebar">
+  <h1><a href="index.html">Markian Mumba</a></h1>
+  <img class="avatar" src="images/markian.jpg" alt="Markian Mumba" width="240" height="240">
+  <p class="tagline">Thinking in queues and retries &#9881;</p>
+
+  <p class="github">
+    <a href="https://github.com/markmumba">Find me on GitHub</a>
+    <small>https://github.com/markmumba</small>
+  </p>
+
+  <p class="links">
+    <a href="resume.html">CV</a><span class="sep">|</span><a href="https://www.linkedin.com/in/markian-mumba-67231517a/">LinkedIn</a><span class="sep">|</span><a href="https://x.com/markmumba">X</a>
+  </p>
+
+  <div class="contact">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+    <div>mumbamarkian (at) gmail.com<br>Nairobi, Kenya</div>
+  </div>
+
+  <footer>
+    <p>Cheers to every code reviewer &hearts;</p>
+    <p>Layout inspired by <a href="https://github.com/josehu07">Guanzhou Hu</a></p>
+  </footer>
+</aside>
+
+<main>
+<nav class="topnav"><a href="index.html">About</a><span class="sep">|</span><a href="projects.html">Projects</a><span class="sep">|</span><a href="essays.html" aria-current="page">Writing</a><span class="sep">|</span><a href="resume.html">Resume</a></nav>
+
+<h1>Writing</h1>
+
+<p class="intro">Occasionally, I write down what I built, what broke, what surprised me, and what I wanted to remember. Mostly engineering, distributed systems, and the craft of software. 22 articles so far.</p>
+
+<h2>Tech blog</h2>
+
+<ul class="entries">
+  <li>
+    <a class="title" href="essays/4G6HsqLQu2SOTXdNjJ7eja.html">The model, not the scale: moving 14 cron schedulers onto a job engine</a>
+    <span class="meta">09 Dec 2026 - Markian Mumba</span>
+    <span class="summary">Your pain is the breaking of the shell that encloses your understanding.It is the bitter potion by which the physician within you heals your sick self.  Therefore trust the physician, and drink his remedy in silence and tranquillity.</span>
+    <span class="tags">scheduling · job locks · workers · dispatcher</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/2cs2YguXXenuaKXouVewql.html">Factory Method doesn't remove the if. It moves it.</a>
+    <span class="meta">10 Nov 2026 - Markian Mumba</span>
+    <span class="summary">Choice is the act of hesitation before we make a decision</span>
+    <span class="tags">Design patterns · Java · Software Engineering</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/7kgAZBE2anpQBv2oRj4bz.html">Building a Sharding Layer for Postgres, One Level at a Time</a>
+    <span class="meta">04 Nov 2026 - Markian Mumba</span>
+    <span class="summary">A man cannot run with money in his pockets but only hope in his heart </span>
+    <span class="tags">Database · sharding · hashing · consistent hashing · postgres · docker · distributed system</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/VYryCOqu0oxPgkzFFDdGx.html">I Ran Three Copies of My Notification Service. Every Notification Wanted to Be Sent Twice.</a>
+    <span class="meta">14 Oct 2026 - Markian Mumba</span>
+    <span class="summary">He who jumps into the void owes no explanation to those who stand and watch</span>
+    <span class="tags">scaling · message queue · idepotency keys · cache · outbox pattern · fanout · direct · anonymous</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/5YfZhWsGcZvlXgqAKEHrBm.html">I Bridged gRPC Streaming to SSE for Real-Time Notifications. Here’s What Happened.</a>
+    <span class="meta">10 Aug 2026 - Markian Mumba</span>
+    <span class="summary">Your father lived by a philosophy ,a principle, really. He believed if you could do good things for people, you had a moral obligation to do those things. That’s what’s at stake here: not choice, responsibility.</span>
+    <span class="tags">SseEmitter · gRPC · streaming</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/4CQFlGzkQjoDEa7gnCeXKJ.html">I Used Postgres as a Cache Instead of Redis. Here's What Happened.</a>
+    <span class="meta">08 Apr 2026 - Markian Mumba</span>
+    <span class="summary">For what shall it profit a man, if he shall gain the whole world, and lose his own soul? </span>
+    <span class="tags">Caching · redis · postgres · Datasource</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/Za6QpQLplkbhJSwSEhzGj.html">The Config Server Needs the Service Registry. The Service Registry Config Is in the Config Server.</a>
+    <span class="meta">27 Mar 2026 - Markian mumba</span>
+    <span class="summary">I lost my mind in this game..like Vincent van Gogh. He dedicated his life to his craft and lost his mind in the process That's happening to me. But, fuck it. When that gold belt is around my waist, when my mother has a big mansion ,then it will pay.</span>
+    <span class="tags">config server · zipkin · traceability</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/5QApk8U6QXTbWpN3qRh0V5.html">A User Clicks 'Book Now' and Their JWT Travels Through Four Services. Here's How.</a>
+    <span class="meta">26 Mar 2026 - Markian mumba</span>
+    <span class="summary">Confucius said: &quot;A man who understands the Tao in the morning can die contentedly in the evening&quot;.That is to say if you fully experience just one complete moment of existence, you can be satisfied and ready to die</span>
+    <span class="tags">interceptor · jwt · autoconfiguration · dependency injection</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/18CiuFNytVHSrJiq2eh3Qm.html">Half of My OAuth2 Login Flow Is Code I Never Wrote</a>
+    <span class="meta">25 Mar 2026 - Markian Mumba</span>
+    <span class="summary">if I was on a desert island, then I would have to get used to my own company — just me and the coconuts. He said I would have to accept myself, my warts and all, and that we don’t get to choose our warts. They are part of us and we have to live with them. </span>
+    <span class="tags">OAuth · OpenID · PKCE · Cookie · jwks</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/02650pVCQ8GPQWpK447fY.html">Everything I Knew About Spring Security Was Built for a Monolith</a>
+    <span class="meta">25 Mar 2026 - Markian Mumba </span>
+    <span class="summary">So then, the relationship of self to other is the complete realization that loving yourself is impossible without loving everything defined as other than yourself </span>
+    <span class="tags">Microservice · authentication · auth-server · jwts · oauth2 · openID</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/6wvjf3UNdhnezYONJ1lr5W.html">Eureka Promises Load Balancing. gRPC Has Never Heard of Eureka.</a>
+    <span class="meta">22 Mar 2026 - Markian Mumba</span>
+    <span class="summary">The paradox of education is precisely this — that as one begins to become conscious one begins to examine the society in which he is being educated</span>
+    <span class="tags">Name Resolver · Eureka · Round Robin</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/1prXdpIujPLopWwT4IvkWb.html">I Thought I Was Building an API Gateway. Turns Out It's a BFF.</a>
+    <span class="meta">22 Mar 2026 - Markian Mumba</span>
+    <span class="summary">So, actually ,therefore , the course of wisdom What is really sensible, is to let go is to commit oneself, to give oneself up and that's quite mad So we come to the strange conculsion that in madness lies sanity</span>
+    <span class="tags">Microservice · service registry · eureka · proto-util</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/54kCVOlwBS3vrSi11xNakT.html">The First Service That Actually Does Something — Wiring Up gRPC, Flyway, and JPA</a>
+    <span class="meta">22 Mar 2026 - Markian Mumba</span>
+    <span class="summary">Before you heal someone, ask him if he's willing to give up the things that make him sick. </span>
+    <span class="tags">sql · jpa · grpc server · pagination</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/20eHTLgybo8YhFwO2mSfJE.html">Designing gRPC Contracts Before Writing a Single Service</a>
+    <span class="meta">21 Mar 2026 - Markian Mumba </span>
+    <span class="summary">If You Know the Way Broadly, You Will See It in All Things.</span>
+    <span class="tags">Microservices · proto · gradle · contracts</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/4Hn9KVJshfGORLGyLp76b2.html">Over Engineering on Purpose</a>
+    <span class="meta">20 Mar 2026 - Markian mumba </span>
+    <span class="summary">I think we forget things if we have no one to tell them. </span>
+    <span class="tags">Microservices · Spring boot · Series</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/7Ky8zxsTb9r6eLIhuYMJ0O.html">Explain Garbage Collection (CMS vs G1 GC)?</a>
+    <span class="meta">30 Sep 2025 - Markian Mumba</span>
+    <span class="summary">I suppose in the end, the whole of life becomes an act of letting go, but what always hurts the most ,is not taking a moment to say goodbye </span>
+    <span class="tags">Tech · Garbage Collection · Memory management · Heap</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/3osvEdjzhHyBsEMK45Lpbr.html">What is the difference between HashMap, Hashtable and ConcurrentHashMap?</a>
+    <span class="meta">22 Sep 2025 - Markian Mumba</span>
+    <span class="summary">You must be imaginative, strong-hearted. You must try things that may not work, and you must not let anyone define your limits because of where you come from. Your only limit is your soul.</span>
+    <span class="tags">Tech · Data structures · Hashmap · Hashtable · concurrenthashmap</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/5c6CZRpotC9Q9eXQXs3IXs.html">Building an Image Upload Service with Azure Blob Storage (and a Few Tangents Along the Way)</a>
+    <span class="meta">02 Sep 2025 - Markian Mumba</span>
+    <span class="summary">One must never let the fire in one’s soul die, for it is only through this inner fire that we can overcome the difficulties of life. What is done in love is done well.</span>
+    <span class="tags">Tech · cloud · azure blob storage</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/5MQR4COxWIjstWmlcjdOrN.html">Scaling Databases, CAP Theorem, and the Magic of Quorum</a>
+    <span class="meta">12 Aug 2025 - Markian Mumba</span>
+    <span class="summary">It is important to draw wisdom from many different places,If we take it from one place it becomes rigid and stale. Understanding other ,the other element and the other nations will help you become whole. </span>
+    <span class="tags">Daily · Database · Distributed systems</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/6pGY6MibaezlAoTfS858xi.html">The Day I Learned About Short Polling (Thanks to Mobile Money Payments)</a>
+    <span class="meta">12 Aug 2025 - Markian Mumba</span>
+    <span class="summary"> there is no way of controlling what you're experiencing, because what you're experiencing is you. And to try and really fundamentally control that. This is going around the circle</span>
+    <span class="tags">Tech · Fault tolerance · polling</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/11aZGrEvdcwwJA0jqUUv82.html">How to Solve the Dual Write Problem in Distributed Systems</a>
+    <span class="meta">12 Aug 2025 - Markian Mumba</span>
+    <span class="summary">For what shall it profit a man, if he shall gain the whole world, and lose his own soul? Mark8:36</span>
+    <span class="tags">Daily · Database · Distributed systems · Tech</span>
+  </li>
+
+  <li>
+    <a class="title" href="essays/6DVhpcpj9Gpbx93JmXNvTV.html">From Vercel to VPS: How I’m Deploying My Smart Garbage Collection App</a>
+    <span class="meta">04 Aug 2025 - Markian Mumba</span>
+    <span class="summary">So, actually ,therefore , the course of wisdom What is  really sensible, is to let go is to commit oneself, to give oneself up and that's quite mad So we come to the strange conculsion that in madness lies sanity</span>
+    <span class="tags">Tech · Deployment</span>
+  </li>
+</ul>
+
+<div class="ascii-center">
+<pre class="ascii" aria-hidden="true">
 ┌─────────────────────────┐
 │ ● ● ●   draft.md        │
 ├─────────────────────────┤
@@ -28,168 +220,9 @@
 
    ~ notes from the bench ~
 </pre>
+</div>
 
-<p><a href="index.html">← Back</a></p>
-
-<h1>Writing</h1>
-<p>Thoughts on engineering, distributed systems, and the craft of software.</p>
-<p>21 articles.</p>
-
-<hr>
-
-<dl>
-
-<dt><a href="essays/2cs2YguXXenuaKXouVewql.html">Factory Method doesn't remove the if. It moves it.</a></dt>
-<dd>
-  2026-11-10 · Markian Mumba · Tech blog<br>
-  Choice is the act of hesitation before we make a decision
-  <br><small>Design patterns,Java,Software Engineering</small>
-</dd>
-
-<dt><a href="essays/7kgAZBE2anpQBv2oRj4bz.html">Building a Sharding Layer for Postgres, One Level at a Time</a></dt>
-<dd>
-  2026-11-04 · Markian Mumba · Tech blog<br>
-  A man cannot run with money in his pockets but only hope in his heart 
-  <br><small>Database, sharding,hashing, consistent hashing, postgres, docker, distributed system</small>
-</dd>
-
-<dt><a href="essays/VYryCOqu0oxPgkzFFDdGx.html">I Ran Three Copies of My Notification Service. Every Notification Wanted to Be Sent Twice.</a></dt>
-<dd>
-  2026-10-14 · Markian Mumba · Tech blog<br>
-  He who jumps into the void owes no explanation to those who stand and watch
-  <br><small>scaling, message queue ,idepotency keys,cache,outbox pattern, fanout , direct, anonymous</small>
-</dd>
-
-<dt><a href="essays/5YfZhWsGcZvlXgqAKEHrBm.html">I Bridged gRPC Streaming to SSE for Real-Time Notifications. Here’s What Happened.</a></dt>
-<dd>
-  2026-08-10 · Markian Mumba · Tech blog<br>
-  Your father lived by a philosophy ,a principle, really. He believed if you could do good things for people, you had a moral obligation to do those things. That’s what’s at stake here: not choice, responsibility.
-  <br><small>SseEmitter, gRPC,streaming</small>
-</dd>
-
-<dt><a href="essays/4CQFlGzkQjoDEa7gnCeXKJ.html">I Used Postgres as a Cache Instead of Redis. Here's What Happened.</a></dt>
-<dd>
-  2026-04-08 · Markian Mumba · Tech blog<br>
-  For what shall it profit a man, if he shall gain the whole world, and lose his own soul? 
-  <br><small>Caching, redis,postgres,Datasource</small>
-</dd>
-
-<dt><a href="essays/Za6QpQLplkbhJSwSEhzGj.html">The Config Server Needs the Service Registry. The Service Registry Config Is in the Config Server.</a></dt>
-<dd>
-  2026-03-27 · Markian mumba · Tech blog<br>
-  I lost my mind in this game..like Vincent van Gogh. He dedicated his life to his craft and lost his mind in the process That's happening to me. But, fuck it. When that gold belt is around my waist, when my mother has a big mansion ,then it will pay.
-  <br><small>config server, zipkin, traceability</small>
-</dd>
-
-<dt><a href="essays/5QApk8U6QXTbWpN3qRh0V5.html">A User Clicks 'Book Now' and Their JWT Travels Through Four Services. Here's How.</a></dt>
-<dd>
-  2026-03-26 · Markian mumba · Tech blog<br>
-  Confucius said: &quot;A man who understands the Tao in the morning can die contentedly in the evening&quot;.That is to say if you fully experience just one complete moment of existence, you can be satisfied and ready to die
-  <br><small>interceptor,jwt,autoconfiguration,dependency injection</small>
-</dd>
-
-<dt><a href="essays/18CiuFNytVHSrJiq2eh3Qm.html">Half of My OAuth2 Login Flow Is Code I Never Wrote</a></dt>
-<dd>
-  2026-03-25 · Markian Mumba · Tech blog<br>
-  if I was on a desert island, then I would have to get used to my own company — just me and the coconuts. He said I would have to accept myself, my warts and all, and that we don’t get to choose our warts. They are part of us and we have to live with them. 
-  <br><small>OAuth,OpenID,PKCE,Cookie,jwks</small>
-</dd>
-
-<dt><a href="essays/02650pVCQ8GPQWpK447fY.html">Everything I Knew About Spring Security Was Built for a Monolith</a></dt>
-<dd>
-  2026-03-25 · Markian Mumba  · Tech blog<br>
-  So then, the relationship of self to other is the complete realization that loving yourself is impossible without loving everything defined as other than yourself 
-  <br><small>Microservice,authentication,auth-server,jwts,oauth2,openID</small>
-</dd>
-
-<dt><a href="essays/6wvjf3UNdhnezYONJ1lr5W.html">Eureka Promises Load Balancing. gRPC Has Never Heard of Eureka.</a></dt>
-<dd>
-  2026-03-22 · Markian Mumba · Tech blog<br>
-  The paradox of education is precisely this — that as one begins to become conscious one begins to examine the society in which he is being educated
-  <br><small>Name Resolver,Eureka,Round Robin,</small>
-</dd>
-
-<dt><a href="essays/1prXdpIujPLopWwT4IvkWb.html">I Thought I Was Building an API Gateway. Turns Out It's a BFF.</a></dt>
-<dd>
-  2026-03-22 · Markian Mumba · Tech blog<br>
-  So, actually ,therefore , the course of wisdom What is really sensible, is to let go is to commit oneself, to give oneself up and that's quite mad So we come to the strange conculsion that in madness lies sanity
-  <br><small>Microservice, service registry, eureka,proto-util</small>
-</dd>
-
-<dt><a href="essays/54kCVOlwBS3vrSi11xNakT.html">The First Service That Actually Does Something — Wiring Up gRPC, Flyway, and JPA</a></dt>
-<dd>
-  2026-03-22 · Markian Mumba · Tech blog<br>
-  Before you heal someone, ask him if he's willing to give up the things that make him sick. 
-  <br><small>sql,jpa,grpc server,pagination</small>
-</dd>
-
-<dt><a href="essays/20eHTLgybo8YhFwO2mSfJE.html">Designing gRPC Contracts Before Writing a Single Service</a></dt>
-<dd>
-  2026-03-21 · Markian Mumba  · Tech blog<br>
-  If You Know the Way Broadly, You Will See It in All Things.
-  <br><small>Microservices, proto,gradle,contracts</small>
-</dd>
-
-<dt><a href="essays/4Hn9KVJshfGORLGyLp76b2.html">Over Engineering on Purpose</a></dt>
-<dd>
-  2026-03-20 · Markian mumba  · Tech blog<br>
-  I think we forget things if we have no one to tell them. 
-  <br><small>Microservices,Spring boot, Series</small>
-</dd>
-
-<dt><a href="essays/7Ky8zxsTb9r6eLIhuYMJ0O.html">Explain Garbage Collection (CMS vs G1 GC)?</a></dt>
-<dd>
-  2025-09-30 · Markian Mumba · Tech blog<br>
-  I suppose in the end, the whole of life becomes an act of letting go, but what always hurts the most ,is not taking a moment to say goodbye 
-  <br><small>Tech,Garbage Collection,Memory management,Heap</small>
-</dd>
-
-<dt><a href="essays/3osvEdjzhHyBsEMK45Lpbr.html">What is the difference between HashMap, Hashtable and ConcurrentHashMap?</a></dt>
-<dd>
-  2025-09-22 · Markian Mumba · Tech blog<br>
-  You must be imaginative, strong-hearted. You must try things that may not work, and you must not let anyone define your limits because of where you come from. Your only limit is your soul.
-  <br><small>Tech,Data structures, Hashmap,Hashtable,concurrenthashmap</small>
-</dd>
-
-<dt><a href="essays/5c6CZRpotC9Q9eXQXs3IXs.html">Building an Image Upload Service with Azure Blob Storage (and a Few Tangents Along the Way)</a></dt>
-<dd>
-  2025-09-02 · Markian Mumba · Tech blog<br>
-  One must never let the fire in one’s soul die, for it is only through this inner fire that we can overcome the difficulties of life. What is done in love is done well.
-  <br><small>Tech,cloud,azure blob storage </small>
-</dd>
-
-<dt><a href="essays/5MQR4COxWIjstWmlcjdOrN.html">Scaling Databases, CAP Theorem, and the Magic of Quorum</a></dt>
-<dd>
-  2025-08-12 · Markian Mumba · Tech blog<br>
-  It is important to draw wisdom from many different places,If we take it from one place it becomes rigid and stale. Understanding other ,the other element and the other nations will help you become whole. 
-  <br><small>Daily,Database,Distributed systems</small>
-</dd>
-
-<dt><a href="essays/6pGY6MibaezlAoTfS858xi.html">The Day I Learned About Short Polling (Thanks to Mobile Money Payments)</a></dt>
-<dd>
-  2025-08-12 · Markian Mumba · Tech blog<br>
-   there is no way of controlling what you're experiencing, because what you're experiencing is you. And to try and really fundamentally control that. This is going around the circle
-  <br><small>Tech, Fault tolerance,polling</small>
-</dd>
-
-<dt><a href="essays/11aZGrEvdcwwJA0jqUUv82.html">How to Solve the Dual Write Problem in Distributed Systems</a></dt>
-<dd>
-  2025-08-12 · Markian Mumba · Tech blog<br>
-  For what shall it profit a man, if he shall gain the whole world, and lose his own soul? Mark8:36
-  <br><small>Daily,Database,Distributed systems,Tech</small>
-</dd>
-
-<dt><a href="essays/6DVhpcpj9Gpbx93JmXNvTV.html">From Vercel to VPS: How I’m Deploying My Smart Garbage Collection App</a></dt>
-<dd>
-  2025-08-04 · Markian Mumba · Tech blog<br>
-  So, actually ,therefore , the course of wisdom What is  really sensible, is to let go is to commit oneself, to give oneself up and that's quite mad So we come to the strange conculsion that in madness lies sanity
-  <br><small>Tech, Deployment</small>
-</dd>
-</dl>
-
-<hr>
-
-<p><small><a href="index.html">← Markian Mumba</a></small></p>
-
+</main>
+</div>
 </body>
 </html>

@@ -4,6 +4,7 @@
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+const { sidebar, topnav } = require('./layout');
 
 const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
 const ACCESS_TOKEN = process.env.CONTENTFUL_ACCESS_TOKEN;
@@ -25,6 +26,18 @@ function get(p) {
       }
     ).on('error', reject);
   });
+}
+
+// 2026-07-07 → 07 Jul 2026
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function prettyDate(iso) {
+  const [y, m, d] = String(iso).split('-');
+  return m ? `${d} ${MONTHS[parseInt(m, 10) - 1]} ${y}` : iso;
+}
+
+// "a,b , c" → "a · b · c"
+function prettyTags(tags) {
+  return tags.split(',').map((t) => t.trim()).filter(Boolean).join(' · ');
 }
 
 function esc(str) {
@@ -139,23 +152,29 @@ function articlePage(a) {
   <meta name="description" content="${esc(a.nugget)}">
 </head>
 <body>
+<div class="wrapper">
 
-<p><a href="../essays.html">← Writing</a> · <a href="../index.html">Home</a></p>
+${sidebar('../')}
+
+<main>
+${topnav('writing', '../')}
+
+<p class="back"><a href="../essays.html">← Writing</a></p>
 
 <h1>${esc(a.title)}</h1>
-<p>
-  ${esc(a.date)}${a.author ? ' · ' + esc(a.author) : ''}${a.category ? ' · ' + esc(a.category) : ''}<br>
-  ${a.tags ? '<small>' + esc(a.tags) + '</small>' : ''}
+<p class="article-meta">
+  ${prettyDate(a.date)}${a.author ? ' - ' + esc(a.author) : ''}
+  ${a.tags ? '<br><small>' + esc(prettyTags(a.tags)) + '</small>' : ''}
 </p>
-
-<hr>
 
 ${a.body}
 
 <hr>
 
-<p><small><a href="../essays.html">← Writing</a></small></p>
+<p class="back"><a href="../essays.html">← Writing</a></p>
 
+</main>
+</div>
 </body>
 </html>`;
 }
@@ -212,14 +231,24 @@ async function build() {
     summaries.push(article);
   }
 
-  // write essays.html index
-  const rows = summaries.map((a) => `
-<dt><a href="essays/${a.id}.html">${esc(a.title)}</a></dt>
-<dd>
-  ${esc(a.date)}${a.author ? ' · ' + esc(a.author) : ''}${a.category ? ' · ' + esc(a.category) : ''}<br>
-  ${a.nugget ? esc(a.nugget) : ''}
-  ${a.tags ? '<br><small>' + esc(a.tags) + '</small>' : ''}
-</dd>`).join('\n');
+  // write essays.html index, grouped by category in order of first appearance
+  const entry = (a) => `
+  <li>
+    <a class="title" href="essays/${a.id}.html">${esc(a.title)}</a>
+    <span class="meta">${prettyDate(a.date)}${a.author ? ' - ' + esc(a.author) : ''}</span>
+    ${a.nugget ? '<span class="summary">' + esc(a.nugget) + '</span>' : ''}
+    ${a.tags ? '<span class="tags">' + esc(prettyTags(a.tags)) + '</span>' : ''}
+  </li>`;
+
+  const groups = new Map();
+  for (const a of summaries) {
+    const key = (a.category || 'Other').trim();
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(a);
+  }
+  const sections = [...groups].map(([cat, items]) =>
+    `<h2>${esc(cat)}</h2>\n\n<ul class="entries">${items.map(entry).join('\n')}\n</ul>`
+  ).join('\n\n');
 
   const index = `<!DOCTYPE html>
 <html lang="en">
@@ -231,8 +260,21 @@ async function build() {
   <meta name="description" content="Thoughts on engineering, distributed systems, and the craft of software.">
 </head>
 <body>
+<div class="wrapper">
 
-<pre class="side-art" aria-hidden="true">
+${sidebar()}
+
+<main>
+${topnav('writing')}
+
+<h1>Writing</h1>
+
+<p class="intro">Occasionally, I write down what I built, what broke, what surprised me, and what I wanted to remember. Mostly engineering, distributed systems, and the craft of software. ${summaries.length} article${summaries.length !== 1 ? 's' : ''} so far.</p>
+
+${sections || '<p>No articles yet.</p>'}
+
+<div class="ascii-center">
+<pre class="ascii" aria-hidden="true">
 ┌─────────────────────────┐
 │ ● ● ●   draft.md        │
 ├─────────────────────────┤
@@ -251,23 +293,10 @@ async function build() {
 
    ~ notes from the bench ~
 </pre>
+</div>
 
-<p><a href="index.html">← Back</a></p>
-
-<h1>Writing</h1>
-<p>Thoughts on engineering, distributed systems, and the craft of software.</p>
-<p>${summaries.length} article${summaries.length !== 1 ? 's' : ''}.</p>
-
-<hr>
-
-<dl>
-${rows || '<dt>No articles yet.</dt>'}
-</dl>
-
-<hr>
-
-<p><small><a href="index.html">← Markian Mumba</a></small></p>
-
+</main>
+</div>
 </body>
 </html>`;
 

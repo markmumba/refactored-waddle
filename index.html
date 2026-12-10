@@ -8,189 +8,95 @@
   <meta name="description" content="Markian Mumba. Fullstack developer, backend engineer. Java, Spring Boot, Next.js. Nairobi, Kenya.">
 </head>
 <body>
+<div class="wrapper">
 
-<pre class="side-art" aria-hidden="true">
-      ┌──────────┐
-      │  client  │
-      └────┬─────┘
-           │ https
-      ┌────▼─────┐
-      │ gateway  │
-      └┬────────┬┘
-  grpc │        │ grpc
-  ┌────▼───┐ ┌──▼─────┐
-  │  auth  │ │booking │
-  └────────┘ └──┬─────┘
-                │ publish
-           ┌────▼─────┐
-           │  queue   │
-           └────┬─────┘
-                │ consume
-           ┌────▼─────┐
-           │ notifier │
-           └────┬─────┘
-                │
-           ┌────▼─────┐
-           │ postgres │
-           └──────────┘
+<aside class="sidebar">
+  <h1><a href="index.html">Markian Mumba</a></h1>
+  <img class="avatar" src="images/markian.jpg" alt="Markian Mumba" width="240" height="240">
+  <p class="tagline">Thinking in queues and retries &#9881;</p>
 
-   ~ how a booking travels ~
-</pre>
+  <p class="github">
+    <a href="https://github.com/markmumba">Find me on GitHub</a>
+    <small>https://github.com/markmumba</small>
+  </p>
 
-<h1>Markian Mumba</h1>
+  <p class="links">
+    <a href="resume.html">CV</a><span class="sep">|</span><a href="https://www.linkedin.com/in/markian-mumba-67231517a/">LinkedIn</a><span class="sep">|</span><a href="https://x.com/markmumba">X</a>
+  </p>
 
-<p>
-  Fullstack Developer · Backend Engineer · Nairobi, Kenya<br>
-  <a href="mailto:mumbamarkian@gmail.com">mumbamarkian@gmail.com</a> ·
-  <a href="https://github.com/markmumba">GitHub</a> ·
-  <a href="https://www.linkedin.com/in/markian-mumba-67231517a/">LinkedIn</a> ·
-  <a href="https://x.com/markmumba">X</a>
-</p>
+  <div class="contact">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+    <div>mumbamarkian (at) gmail.com<br>Nairobi, Kenya</div>
+  </div>
+
+  <footer>
+    <p>Cheers to every code reviewer &hearts;</p>
+    <p>Layout inspired by <a href="https://github.com/josehu07">Guanzhou Hu</a></p>
+  </footer>
+</aside>
+
+<main>
+<nav class="topnav"><a href="index.html" aria-current="page">About</a><span class="sep">|</span><a href="projects.html">Projects</a><span class="sep">|</span><a href="essays.html">Writing</a><span class="sep">|</span><a href="resume.html">Resume</a></nav>
+
+<h1>About Me</h1>
 
 <p>
-  <a href="#about">About</a> ·
-  <a href="#projects">Projects</a> ·
-  <a href="#skills">Skills</a> ·
-  <a href="essays.html">Writing</a> ·
-  <a href="resume.html">Resume</a>
-</p>
-
-<hr>
-
-<h2 id="about">About</h2>
-
-<p>
-  <strong>Software Engineer</strong> specializing in backend engineering, distributed systems, and scalable application architecture.
-</p>
-
-<p>
-  I build backend systems that are reliable, maintainable, and designed to scale — from REST APIs and
-  microservices to asynchronous workflows and cloud-native applications.
+  I am a Fullstack Engineer at Cloud IT, based in Nairobi, Kenya. I
+  <strong>design+build</strong> backend systems: REST APIs and microservices, asynchronous workflows,
+  payment integrations, and cloud-native applications that are reliable, maintainable, and designed to scale.
 </p>
 
 <p>
   My primary stack includes <strong>Java, Spring Boot, MongoDB, PostgreSQL, gRPC, Docker</strong>, and cloud
-  technologies, with hands-on experience building and deploying production systems across domains such as
-  fintech, e-commerce, HR systems, and workflow automation.
+  technologies, with hands-on experience building and deploying production systems across fintech,
+  e-commerce, HR systems, and workflow automation. Beyond writing code, I study the engineering principles
+  behind great systems: distributed systems, data-intensive applications, system design, and software
+  architecture. I believe code is a craft. The goal isn't just working software, it's software that
+  communicates clearly to the next person who reads it.
 </p>
 
-<p>I enjoy solving problems around:</p>
+<pre class="code"><code><span class="c">/// Keep calm &amp; ship good software!</span>
+<span class="k">public class</span> <span class="t">Engineer</span> <span class="k">implements</span> <span class="t">Craft</span> {
+    <span class="c">// TODO: this method is far from complete.</span>
+    <span class="a">@Override</span>
+    <span class="k">public</span> <span class="t">Result</span>&lt;<span class="t">Void</span>&gt; <span class="f">week</span>(
+        <span class="t">List</span>&lt;<span class="t">Paper</span>&gt; reads,
+        <span class="t">Project</span> proj,
+        <span class="t">Team</span> team
+    ) <span class="k">throws</span> <span class="t">Exception</span> {
+        <span class="k">var</span> learning = reads.<span class="f">stream</span>().<span class="f">map</span>(<span class="k">this</span>::<span class="f">study</span>).<span class="f">toList</span>();
+        <span class="k">var</span> progress = proj.<span class="f">build</span>().<span class="f">test</span>().<span class="f">ship</span>();
+        <span class="k">var</span> insights = team.<span class="f">review</span>().<span class="f">summarize</span>();
+        <span class="k">return</span> <span class="f">retro</span>(learning, progress, insights);
+    }
+}</code></pre>
+
+<p>If you don't mind wasting a few seconds of your life, take a look at these projects:</p>
+
 <ul>
-  <li>Backend architecture and API design</li>
-  <li>Distributed systems and microservices</li>
-  <li>Database design and performance optimization</li>
-  <li>Event-driven systems and asynchronous processing</li>
-  <li>Cloud infrastructure and containerized deployments</li>
-  <li>Reliability, resilience, and scalable software design</li>
+  <li><a href="https://foliocuts.markian.fit">FolioCuts</a>: digital barbershop management for Kenyan shops, with commission tracking, M-Pesa STK push, automated receipts and loyalty rewards.</li>
+  <li><a href="https://github.com/markmumba/rentitup-microservice">RentItUp</a>: a machinery rental marketplace split into four microservices, talking over gRPC behind a dedicated OAuth2/OIDC authorisation server.</li>
+  <li><a href="https://github.com/markmumba/bolloapp-backend/tree/new-architecture">BolloApp</a>: waste management platform connecting households with local collectors, with payments and payouts via MTN MoMo.</li>
+  <li><a href="https://collectke.markian.fit">CollectKE</a>: invoice-to-cash workspace for Kenyan businesses, from quotation to M-Pesa reconciliation.</li>
+  <li><a href="https://codex.markian.fit">The Codex of Machines</a>: an interactive, ink-drawn tour of Leonardo da Vinci's notebooks.</li>
 </ul>
 
-<p>
-  Beyond writing code, I am deeply interested in the engineering principles behind great systems — studying
-  topics such as distributed systems, data-intensive applications, system design, and software architecture
-  to continuously improve how I build software.
-</p>
+<p>More on each in <a href="projects.html">Projects</a>, and what I learned building them in <a href="essays.html">Writing</a>.</p>
 
-<p>
-  I enjoy collaborating with teams that value technical excellence, ownership, and building products that
-  create meaningful impact.
-</p>
-
-<p>Currently open to opportunities involving:</p>
-<ul>
-  <li>Backend Engineering</li>
-  <li>Software Engineering</li>
-  <li>Distributed Systems</li>
-  <li>Platform Engineering</li>
-  <li>Cloud &amp; Infrastructure Engineering</li>
-</ul>
-
-<p>
-  I believe code is a craft. The goal isn't just working software — it's software that communicates
-  clearly to the next person who reads it.
-</p>
-
-<blockquote>
-  <p><i>"The purpose of music is not the end of the composition — the whole point of the dancing is the dance."</i></p>
-  <footer>— <cite>Alan Watts</cite></footer>
-</blockquote>
+<p>I enjoy solving problems around backend architecture and API design, distributed systems and
+  microservices, database design and performance, event-driven systems, cloud infrastructure, and
+  reliability. I am currently open to opportunities in <strong>backend, platform, distributed systems, and
+  cloud &amp; infrastructure engineering</strong>, remote worldwide. Reach me at
+  <a href="mailto:mumbamarkian@gmail.com">mumbamarkian@gmail.com</a>.</p>
 
 <p>Currently reading: distributed systems design, fintech internals (RTGS, settlement engines), psychology of debugging.</p>
 
-<hr>
+<blockquote>
+  <p><i>"The purpose of music is not the end of the composition. The whole point of the dancing is the dance."</i></p>
+  <footer>— <cite>Alan Watts</cite></footer>
+</blockquote>
 
-<h2 id="projects">Projects</h2>
-
-<h3>FolioCuts</h3>
-<p>
-  Digital barbershop management for Kenyan shops. Commission tracking, M-Pesa STK push,
-  automated receipts, loyalty rewards, live analytics, staff dashboards. 3-minute onboarding.<br>
-  <i>Spring Boot · Next.js · M-Pesa · PostgreSQL</i><br>
-  <a href="https://foliocuts.markian.fit">Website</a> ·
-  <a href="https://github.com/markmumba/foliocuts-backend">Source</a>
-</p>
-
-<h3>BolloApp — Garbage Collection System</h3>
-<p>
-  Waste management platform connecting households with local collectors.
-  Real-time pickup tracking, automated payments and payouts via MTN MoMo.
-  Containerised, deployed to VPS with CI/CD.<br>
-  <i>Next.js · Spring Boot · MTN MoMo · Docker</i><br>
-  <a href="https://github.com/markmumba/bolloapp-backend/tree/new-architecture">Source</a>
-</p>
-
-<h3>RentItUp</h3>
-<p>
-  Machinery rental marketplace — four independently deployable microservices.
-  Real-time availability, booking, payment workflows.
-  gRPC inter-service comms, Eureka service discovery, dedicated OAuth2/OIDC authorisation server.<br>
-  <i>Spring Boot · Next.js · gRPC · OAuth2 · PostgreSQL</i><br>
-  <a href="https://rentitup.blazor-movies.online/">Demo</a> ·
-  <a href="https://github.com/markmumba/rentitup-microservice">Source</a>
-</p>
-
-<h3>CollectKE</h3>
-<p>
-  Invoice-to-cash workspace for Kenyan businesses. Quotations, LPOs, delivery notes and invoices
-  in one workflow, with bank and M-Pesa reconciliation, overdue tracking and payment reminders.<br>
-  <i>Next.js · M-Pesa</i><br>
-  <a href="https://collectke.markian.fit">Live</a> ·
-  <a href="https://github.com/markmumba/collectke">Source</a>
-</p>
-
-<h3>The Codex of Machines</h3>
-<p>
-  Interactive, ink-drawn tour of Leonardo da Vinci's notebooks — five inventions
-  (flying machine, aerial screw, armoured car, giant crossbow, trebuchet) and the body
-  studied as one more machine. Annotations, sound, and small interactions throughout.<br>
-  <a href="https://codex.markian.fit">Live</a>
-</p>
-
-<hr>
-
-<h2 id="skills">Skills</h2>
-
-<p><b>Languages:</b> Java, TypeScript, JavaScript, Python</p>
-<p><b>Backend:</b> Spring Boot, gRPC, OAuth2/OIDC, REST APIs, Microservices</p>
-<p><b>Frontend:</b> React, Next.js, Tailwind CSS</p>
-<p><b>Infra:</b> Docker, PostgreSQL, GitLab CI/CD, GCP, Azure, Linux, Nginx</p>
-<p><b>Concepts:</b> Distributed systems, System design, Event-driven architecture, Domain-driven design, Testing (JUnit, Mockito)</p>
-
-<hr>
-
-<h2 id="contact">Contact</h2>
-
-<p>Open to remote work worldwide. Distributed systems, backend architecture, fullstack development.</p>
-
-<ul>
-  <li>Email: <a href="mailto:mumbamarkian@gmail.com">mumbamarkian@gmail.com</a></li>
-  <li>Phone: <a href="tel:+254798169252">+254 798 169 252</a></li>
-  <li>GitHub: <a href="https://github.com/markmumba">github.com/markmumba</a></li>
-  <li>LinkedIn: <a href="https://www.linkedin.com/in/markian-mumba-67231517a/">linkedin.com/in/markian-mumba</a></li>
-</ul>
-
-<hr>
-
-<p><small>&copy; 2026 Markian Mumba · <a href="resume.html">Resume</a> · <a href="essays.html">Writing</a></small></p>
-
+</main>
+</div>
 </body>
 </html>

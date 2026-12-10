@@ -60,7 +60,8 @@ img { max-width: 100%; }
 
 .sidebar h1 {
   margin: 0 0 0.9rem;
-  font-size: 32px;
+  font-size: 30px;
+  white-space: nowrap;
 }
 .sidebar h1 a { color: var(--heading); }
 .sidebar h1 a:hover { text-decoration: none; }
@@ -189,6 +190,14 @@ pre code { background: none; padding: 0; font-size: inherit; }
   margin-top: 0.15rem;
 }
 .entries .tags { display: block; font-size: 13px; color: #999; margin-top: 0.2rem; }
+
+/* ── Tables (from blog posts) ───────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem 0.7rem 0; border-bottom: 1px solid var(--border); }
+th { color: #888; font-weight: 400; }
+th p, td p { margin: 0; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+td code { word-break: normal; white-space: nowrap; }
 
 /* ── Article pages ──────────────────────────────────────────────────────── */
 .article-meta { color: var(--muted); margin-top: -0.4rem; }

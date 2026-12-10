@@ -164,6 +164,17 @@ function renderRichText(node) {
     case 'list-item': return `<li>${children}</li>\n`;
     case 'blockquote': return `<blockquote>${children}</blockquote>\n`;
     case 'hr': return `<hr>\n`;
+    case 'table': {
+      // header rows (all header cells) go in <thead>, the rest in <tbody>
+      const rows = node.content || [];
+      const isHead = (r) => (r.content || []).every((c) => c.nodeType === 'table-header-cell');
+      const head = rows.filter(isHead).map(renderRichText).join('');
+      const body = rows.filter((r) => !isHead(r)).map(renderRichText).join('');
+      return `<div class="table-wrap"><table>\n${head ? `<thead>\n${head}</thead>\n` : ''}<tbody>\n${body}</tbody>\n</table></div>\n`;
+    }
+    case 'table-row': return `<tr>${children}</tr>\n`;
+    case 'table-header-cell': return `<th>${children}</th>`;
+    case 'table-cell': return `<td>${children}</td>`;
     case 'hyperlink': return `<a href="${esc(node.data.uri)}">${children}</a>`;
     default: return children;
   }

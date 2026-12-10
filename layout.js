@@ -31,7 +31,6 @@ function sidebar(root = '') {
 
   <footer>
     <p>Cheers to every code reviewer &hearts;</p>
-    <p>Layout inspired by <a href="https://github.com/josehu07">Guanzhou Hu</a></p>
   </footer>
 </aside>`;
 }

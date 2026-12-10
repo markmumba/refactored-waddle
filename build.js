@@ -49,15 +49,57 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
-// ── ASCII box around code blocks ──────────────────────────────────────────────
-function asciiBox(text) {
-  // tabs → 4 spaces so padding lines up; trim blank lines at the edges
-  const lines = text.replace(/\t/g, '    ').replace(/^\s*\n|\n\s*$/g, '').split('\n');
-  const width = Math.max(...lines.map((l) => l.length), 2);
-  const top = '┌' + '─'.repeat(width + 2) + '┐';
-  const bot = '└' + '─'.repeat(width + 2) + '┘';
-  const mid = lines.map((l) => '│ ' + esc(l.padEnd(width)) + ' │').join('\n');
-  return `${top}\n${mid}\n${bot}`;
+// ── Code blocks: grey box + light syntax highlighting ─────────────────────────
+// Language-agnostic: comments, strings, annotations, keywords, Types, calls().
+const KEYWORDS = new Set((
+  // Java / Kotlin / C-family
+  'abstract assert boolean break byte case catch char class const continue default do double else enum extends ' +
+  'final finally float for if implements import instanceof int interface long native new package private protected ' +
+  'public return short static super switch synchronized this throw throws transient try var void volatile while ' +
+  'record sealed permits yield true false null ' +
+  // JS / TS / Go / Python / Rust
+  'async await export from function let of typeof type in as yield undefined func go defer chan map struct range ' +
+  'def lambda pass None True False elif with not and or is fn impl mut pub use mod self match loop'
+).split(' '));
+const SQL = new Set((
+  'SELECT FROM WHERE INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE INDEX ALTER DROP PRIMARY KEY FOREIGN ' +
+  'REFERENCES JOIN LEFT RIGHT INNER OUTER ON AND OR NOT NULL AS ORDER BY GROUP HAVING LIMIT OFFSET BEGIN COMMIT ' +
+  'ROLLBACK RETURNING DISTINCT UNIQUE DEFAULT IF EXISTS CASCADE SERIAL BIGSERIAL BIGINT INT TEXT VARCHAR ' +
+  'BOOLEAN TIMESTAMP UUID IN IS LIKE COUNT CASE WHEN THEN ELSE END'
+).split(' '));
+
+const TOKEN = new RegExp([
+  /(\/\/.*|\/\*[\s\S]*?\*\/|(?:^|(?<=\s))#\s.*|(?:^|(?<=\s))--\s.*)/,        // 1 comment
+  /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)/,        // 2 string
+  /(@[A-Za-z_]\w*)/,                                                         // 3 annotation
+  /([A-Za-z_$][\w$]*)/,                                                      // 4 word
+].map((r) => r.source).join('|'), 'gm');
+
+function highlight(code) {
+  let out = '';
+  let last = 0;
+  for (const m of code.matchAll(TOKEN)) {
+    out += esc(code.slice(last, m.index));
+    last = m.index + m[0].length;
+    const [tok, comment, str, ann, word] = m;
+    let cls = '';
+    if (comment) cls = 'c';
+    else if (str) cls = 's';
+    else if (ann) cls = 'a';
+    else if (word) {
+      if (KEYWORDS.has(word) || SQL.has(word)) cls = 'k';
+      else if (/^\s*\(/.test(code.slice(last))) cls = 'f';
+      else if (/^[A-Z][a-z0-9]\w*$/.test(word)) cls = 't';
+    }
+    out += cls ? `<span class="${cls}">${esc(tok)}</span>` : esc(tok);
+  }
+  return out + esc(code.slice(last));
+}
+
+function codeBlock(text) {
+  // tabs → 4 spaces; trim blank lines at the edges
+  const body = text.replace(/\t/g, '    ').replace(/^\s*\n|\n\s*$/g, '');
+  return `<pre class="code"><code>${highlight(body)}</code></pre>\n`;
 }
 
 const isCode = (n) => n.nodeType === 'text' && (n.marks || []).some((m) => m.type === 'code');
@@ -94,7 +136,7 @@ function renderRichText(node) {
       const nodes = node.content || [];
       const textNodes = nodes.filter((n) => n.nodeType === 'text' && n.value.trim());
       if (textNodes.length && textNodes.every(isCode)) {
-        return `<pre>${asciiBox(textNodes.map((n) => n.value).join(''))}</pre>\n`;
+        return codeBlock(textNodes.map((n) => n.value).join(''));
       }
       // split into prose runs and code blocks
       let out = '';
@@ -105,7 +147,7 @@ function renderRichText(node) {
         run = [];
       };
       for (const n of nodes) {
-        if (isBlockCode(n)) { flush(); out += `<pre>${asciiBox(n.value)}</pre>\n`; }
+        if (isBlockCode(n)) { flush(); out += codeBlock(n.value); }
         else run.push(n);
       }
       flush();
@@ -156,7 +198,7 @@ function articlePage(a) {
 
 ${sidebar('../')}
 
-<main>
+<main class="article">
 ${topnav('writing', '../')}
 
 <p class="back"><a href="../essays.html">← Writing</a></p>

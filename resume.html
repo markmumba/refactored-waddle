@@ -37,86 +37,61 @@
 <nav class="topnav"><a href="index.html">About</a><span class="sep">|</span><a href="projects.html">Projects</a><span class="sep">|</span><a href="essays.html">Writing</a><span class="sep">|</span><a href="resume.html" aria-current="page">Resume</a></nav>
 
 <h1>Resume</h1>
+
 <p>
-  Fullstack Developer · Backend Engineer · Nairobi, Kenya<br>
-  <a href="mailto:mumbamarkian@gmail.com">mumbamarkian@gmail.com</a> ·
-  +254 798 169 252 ·
-  <a href="https://github.com/markmumba">GitHub</a> ·
-  <a href="https://www.linkedin.com/in/markian-mumba-67231517a/">LinkedIn</a> ·
-  <a href="https://markian.fit">markian.fit</a>
+  +254 798 169 252 · <a href="mailto:mumbamarkian@gmail.com">mumbamarkian@gmail.com</a><br>
+  <a href="https://markian.fit">markian.fit</a> ·
+  <a href="https://github.com/markmumba">github.com/markmumba</a> ·
+  <a href="https://www.linkedin.com/in/mumba-mwangi-67231517a">linkedin.com/in/mumba-mwangi-67231517a</a><br>
+  Kenyan citizen at Nairobi, Kenya
 </p>
 
-<hr>
+<p><a href="files/Markian_Mumba_resume.pdf">Download as PDF</a></p>
 
-<h2>Experience</h2>
+<h2>Education and Certifications</h2>
 
-<h3>Fullstack Engineer — Cloud IT &nbsp; <small>(August 2025 – Present)</small></h3>
 <ul>
-  <li>Designed and deployed backend services and REST APIs with Java (Spring Boot) for scalable e-commerce and MIS platforms.</li>
-  <li>Implemented CI/CD pipelines via GitLab CI/CD, automating deployments to GCP and Azure.</li>
-  <li>Containerised distributed microservices with Docker.</li>
-  <li>Integrated Angular frontends via versioned APIs.</li>
-  <li>Authored technical docs with Docusaurus, improving team onboarding.</li>
+  <li class="row"><span class="when">Graduated July 2025</span><span>B.Sc. in Computer Science, Riara University</span></li>
+  <li class="row"><span class="when">Completed</span><span>Web Development Certificate, Moringa School</span></li>
 </ul>
 
-<h3>Backend Engineer Intern — Kyosk &nbsp; <small>(January 2025 – April 2025)</small></h3>
+<h2>Work History</h2>
+
+<p class="role"><span>Full Stack Engineer at Cloud IT (Cloudit Africa), Nairobi</span><span class="when">August 2024 to Present</span></p>
 <ul>
-  <li>Developed microservices for payment processing and transaction workflows with Spring Boot.</li>
-  <li>Maintained over 80% test coverage with JUnit and Mockito.</li>
-  <li>Wrote Technical Requirements Documents for payment integrations.</li>
-  <li>Participated in code reviews and system design discussions.</li>
+  <li>Built multi-tenant leave management SaaS (Absently) with Java, Spring Boot, MongoDB, REST APIs and Microsoft Azure, including a rules engine encoding 6 leave rules across Kenyan and Ugandan labour law.</li>
+  <li>Engineered Spring Boot and MongoDB background jobs with email outbox, automatic retries and dead-letter queue, lifting delivery from 70% to 98% and adding real-time updates via gRPC and Server-Sent Events (SSE).</li>
+  <li>Shipped Angular and Spring Boot services via GitLab Continuous Integration and Continuous Deployment (CI/CD), Docker and Azure, cutting deploy time from 2 hours to 25 minutes, and integrated M-Pesa and MTN MoMo processing 1,000 transactions monthly.</li>
 </ul>
 
-<h3>Freelance Developer &nbsp; <small>(2023)</small></h3>
+<p class="role"><span>Backend Engineer Intern at Kyosk, Nairobi</span><span class="when">January 2024 to April 2024</span></p>
 <ul>
-  <li>Built web applications for independent clients — e-commerce, corporate sites.</li>
+  <li>Refactored microfinance payment integrations with Java, Spring Boot, gRPC and microservices, enabling 3,000 shop owners to buy stock on credit through 4 lending partners.</li>
+  <li>Raised test coverage on payment microservices from near 0% to 80% in Java and resolved SonarQube issues, catching credit-payment bugs before release.</li>
 </ul>
-
-<hr>
 
 <h2>Projects</h2>
 
-<h3>RentItUp &nbsp; <small><a href="https://rentitup.blazor-movies.online/">rentitup.blazor-movies.online</a> · <a href="https://github.com/markmumba/rentitup-microservice">Source</a></small></h3>
-<p><i>Spring Boot · Next.js · PostgreSQL · gRPC · OAuth2</i></p>
+<p class="role"><span>Absently AI leave assistant</span></p>
 <ul>
-  <li>Machinery rental marketplace across four independently deployable microservices.</li>
-  <li>gRPC inter-service communication with Eureka service discovery and load balancing.</li>
-  <li>Dedicated OAuth2/OIDC authorisation server with RBAC.</li>
-  <li>Shared infrastructure module for auth, error handling, service comms.</li>
+  <li>Building a Large Language Model (LLM) leave assistant with the OpenAI API that answers employee questions from Absently's Kenyan and Ugandan labour-law rules, improving accuracy from 18 to 27 of 30 evaluation questions (60% to 90%).</li>
 </ul>
 
-<h3>FolioCuts &nbsp; <small><a href="https://folio.blazor-movies.online/">folio.blazor-movies.online</a> · <a href="https://github.com/markmumba/foliocuts-backend">Source</a></small></h3>
-<p><i>Spring Boot · Next.js · M-Pesa · PostgreSQL</i></p>
+<p class="role"><span>RentItUp - machinery rental marketplace</span></p>
 <ul>
-  <li>Barbershop management system for Kenyan shops.</li>
-  <li>REST APIs for transactions, commissions, loyalty, role-based dashboards.</li>
-  <li>M-Pesa STK Push with automated reconciliation and receipt generation.</li>
+  <li>Built machinery rental platform of 4 Spring Boot microservices with gRPC, RabbitMQ, PostgreSQL, OAuth2, Spring Cloud Config, Eureka and Zipkin; wrote 10-part <a href="essays.html">"Over-Engineered on Purpose"</a> series, with LinkedIn posts reaching 17,000+ impressions.</li>
 </ul>
 
-<h3>BolloApp &nbsp; <small><a href="https://bolla.blazor-movies.online/">bolla.blazor-movies.online</a> · <a href="https://github.com/markmumba/bolloapp-backend/tree/new-architecture">Source</a></small></h3>
-<p><i>Spring Boot · Next.js · MTN MoMo · Docker</i></p>
+<p class="role"><span>Bolla - waste collection booking app</span></p>
 <ul>
-  <li>Smart waste management platform — real-time APIs for scheduling, billing, collections.</li>
-  <li>MTN MoMo integration for automated billing and transaction verification.</li>
-  <li>Containerised, deployed to VPS with CI/CD.</li>
+  <li>Built the frontend and backend of a booking app so households could schedule a waste pickup online. Code: <a href="https://github.com/markmumba/bolloapp-frontend">github.com/markmumba/bolloapp-frontend</a></li>
 </ul>
 
-<hr>
-
-<h2>Education</h2>
-
-<p><b>Bachelor of Computer Science</b> — Riara University &nbsp; <small>(Graduated 2025)</small></p>
-<p><b>Web Development Certificate</b> — Moringa School &nbsp; <small>(2020)</small></p>
-
-<hr>
-
-<h2>Skills</h2>
-
-<p><b>Languages:</b> Java, TypeScript, JavaScript, Python</p>
-<p><b>Frameworks:</b> Spring Boot, Next.js, React, Tailwind CSS</p>
-<p><b>Databases:</b> PostgreSQL, MongoDB</p>
-<p><b>Tools:</b> Docker, Git, GitLab CI/CD, Azure, GCP, Nginx, Linux</p>
-<p><b>Concepts:</b> REST APIs, Microservices, CI/CD, System Design, Security, gRPC, OAuth2/OIDC, DDD, Event-Driven Architecture, Testing (JUnit, Mockito)</p>
+<p class="role"><span>BagStreet - online store backend</span></p>
+<ul>
+  <li>Built TypeScript ecommerce backend with Bun and Hono exposing 130 REST endpoints across 18 modules, load-tested at 2,600+ requests per second with 0% errors and 100 checkouts per second under 30 ms at the 95th percentile (p95).</li>
+  <li>Traced a database-driver freeze to Bun 1.3.3; upgrading to 1.4.4 fixed it and made the API about 60% faster.</li>
+</ul>
 
 </main>
 </div>
